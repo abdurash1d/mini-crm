@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  crm-mini:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./crm_mini.db:/app/crm_mini.db
+    environment:
+      - DATABASE_URL=sqlite:///./crm_mini.db
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
